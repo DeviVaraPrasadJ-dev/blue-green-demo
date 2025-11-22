@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      version: green
+  template:
+    metadata:
+      labels:
+        app: demo
+        version: green
+    spec:
+      containers:
+      - name: app
+        image: devivaraprasadjami/demo-green:v1
+        ports:
+        - containerPort: 80
+
